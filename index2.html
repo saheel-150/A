@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT-like Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #343541;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: #202123;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .new-chat-btn {
+            background-color: #343541;
+            color: white;
+            border: 1px solid #565869;
+            border-radius: 5px;
+            padding: 12px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .new-chat-btn:hover {
+            background-color: #2A2B32;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .user-message {
+            background-color: #343541;
+        }
+
+        .bot-message {
+            background-color: #444654;
+        }
+
+        .message-content {
+            color: #ECECF1;
+            line-height: 1.5;
+        }
+
+        .input-container {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #343541;
+            border-top: 1px solid #565869;
+        }
+
+        .input-box {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+
+        .message-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid #565869;
+            border-radius: 5px;
+            background-color: #40414F;
+            color: white;
+            font-size: 16px;
+            resize: none;
+            min-height: 52px;
+            max-height: 200px;
+            outline: none;
+        }
+
+        .send-button {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            color: #ECECF1;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <button class="new-chat-btn">+ New chat</button>
+    </div>
+    <div class="main-content">
+        <div class="chat-container">
+            <div class="message bot-message">
+                <div class="message-content">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+            <div class="message user-message">
+                <div class="message-content">
+                    Can you explain how to use machine learning?
+                </div>
+            </div>
+            <div class="message bot-message">
+                <div class="message-content">
+                    Machine learning is a subset of artificial intelligence that allows systems to learn and improve from experience without being explicitly programmed. Here's a simple breakdown...
+                </div>
+            </div>
+        </div>
+        <div class="input-container">
+            <div class="input-box">
+                <textarea class="message-input" placeholder="Send a message..."></textarea>
+                <button class="send-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

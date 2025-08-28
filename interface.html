@@ -1,0 +1,209 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-Based Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            background-color: #fff;
+            width: 400px;
+            height: 600px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+
+        .message {
+            background-color: #e1ffc7;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            max-width: 80%;
+        }
+
+        .bot-message {
+            background-color: #007bff;
+            color: white;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            max-width: 80%;
+            align-self: flex-start;
+        }
+
+        .user-message {
+            background-color: #e1ffc7;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            max-width: 80%;
+            align-self: flex-end;
+        }
+
+        .chat-footer {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+        }
+
+        .chat-footer input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-right: 10px;
+            outline: none;
+        }
+
+        .chat-footer button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .chat-footer button:focus {
+            outline: none;
+        }
+
+        .mic-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .mic-button:hover {
+            background-color: #c82333;
+        }
+
+        .mic-button:active {
+            background-color: #bd2130;
+        }
+
+        /* Scrollbar customization */
+        .chat-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-body::-webkit-scrollbar-thumb {
+            background-color: #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            Voice Chatbot
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="bot-message">Hello! How can I assist you today?</div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Type a message..." />
+            <button onclick="sendMessage()">Send</button>
+            <button class="mic-button" onclick="startVoiceRecognition()">🎤</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            var userInput = document.getElementById("userInput").value;
+            if (userInput.trim() !== "") {
+                var userMessage = document.createElement("div");
+                userMessage.className = "user-message";
+                userMessage.textContent = userInput;
+                document.getElementById("chatBody").appendChild(userMessage);
+                document.getElementById("userInput").value = "";
+                document.getElementById("chatBody").scrollTop = document.getElementById("chatBody").scrollHeight;
+
+                // Simulate bot response (replace this with actual chatbot logic)
+                setTimeout(function() {
+                    var botMessage = document.createElement("div");
+                    botMessage.className = "bot-message";
+                    botMessage.textContent = "I'm processing your request...";
+                    document.getElementById("chatBody").appendChild(botMessage);
+                    document.getElementById("chatBody").scrollTop = document.getElementById("chatBody").scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function startVoiceRecognition() {
+            alert("Voice recognition feature will be integrated here.");
+            // Add your speech recognition logic here
+        }
+    </script>
+
+</body>
+</html> 
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Executor</title>
+</head>
+<body>
+    <h1>Command Executor</h1>
+    <form id="commandForm" action="/execute" method="get">
+        <label for="command">Enter Command:</label>
+        <input type="text" id="command" name="command" required>
+        <input type="submit" value="Execute">
+    </form>
+    <h2>Output:</h2>
+    <pre id="output"></pre>
+
+    <script>
+        document.getElementById("commandForm").onsubmit = function(event) {
+            event.preventDefault(); // Prevent form submission
+            const command = document.getElementById("command").value;
+            fetch(/execute?command=${encodeURIComponent(command)})
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("output").textContent = data;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        };
+    </script>
+</body>
+</html> -->
